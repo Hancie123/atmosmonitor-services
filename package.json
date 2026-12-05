@@ -1,0 +1,42 @@
+{
+  "name": "atmosmonitor-services",
+  "version": "1.0.0",
+  "description": "AtmosMonitor microservices: telemetry ingestion, telemetry processor, AQI alerts (NestJS)",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start:ingestion": "node dist/ingestion/main.js",
+    "start:processor": "node dist/processor/main.js",
+    "start:alerts": "node dist/alerts/main.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.1180.0",
+    "@azure/identity": "^4.14.1",
+    "@azure/service-bus": "^7.10.0",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "amqplib": "^2.4.3",
+    "mysql2": "^3.25.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.6.3",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  }
+}
