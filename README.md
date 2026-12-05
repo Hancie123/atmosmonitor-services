@@ -7,7 +7,7 @@ NestJS services that take the device-traffic path out of the Laravel backend, pl
 | [atmosmonitor-frontend](https://github.com/Hancie123/atmosmonitor-frontend) | React SPA (public site and admin panel) |
 | [atmosmonitor](https://github.com/Hancie123/atmosmonitor) | Laravel backend ("core"): JSON API, admin auth, devices, AQI sync |
 | **atmosmonitor-services** (this) | `gateway`, `ingestion`, `processor`, `alerts` |
-| [atmosmonitor-infra](https://github.com/Hancie123/atmosmonitor-infra) | Terraform for Azure and AWS, deploy workflows, full-stack Docker Compose, load tests |
+| [atmosmonitor-infra](https://github.com/Hancie123/atmosmonitor-infra) | Kubernetes manifests for Azure Kubernetes Service (AKS), deploy workflow, full-stack Docker Compose, k6 load tests |
 | [atmosmonitor-firmware](https://github.com/Hancie123/atmosmonitor-firmware) | ESP32 sensor-node firmware |
 
 ## Architecture
@@ -37,7 +37,7 @@ NestJS services that take the device-traffic path out of the Laravel backend, pl
 |---|---|---|
 | `gateway` | Routing, per-IP rate limit for devices, correlation IDs | HTTP |
 | `ingestion` | Nothing (a stateless edge) | Requests |
-| `processor` | Nothing (a queue worker) | Queue length (KEDA / CloudWatch) |
+| `processor` | Nothing (a queue worker) | Queue length (KEDA on AKS) |
 | `alerts` | Alert history (`alerts` database) | HTTP |
 
 ## Patterns
