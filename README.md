@@ -69,6 +69,7 @@ NestJS services that take the device-traffic path out of the Laravel backend, pl
 | `ALERTS_DB_*`, `ALERT_COOLDOWN_MINUTES`, `ALERT_WEBHOOK_URL` | alerts | |
 | `CORE_UPSTREAM`, `INGESTION_UPSTREAM`, `FRONTEND_UPSTREAM` | gateway | `host:port` of each upstream |
 | `GATEWAY_RATE_LIMIT`, `GATEWAY_RATE_BURST` | gateway | Device API limit per client IP |
+| `GATEWAY_TRUSTED_PROXIES` | gateway | CIDR whose `X-Forwarded-For` is trusted for the client IP (default `10.0.0.0/8`, the AKS pod network) |
 
 ## Develop and test
 

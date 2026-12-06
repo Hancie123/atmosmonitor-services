@@ -9,6 +9,7 @@ COPY --chmod=0755 15-resolver.envsh /docker-entrypoint.d/15-resolver.envsh
 ENV CORE_UPSTREAM=core:8080 \
     INGESTION_UPSTREAM=ingestion:3000 \
     FRONTEND_UPSTREAM=frontend:8080 \
+    GATEWAY_TRUSTED_PROXIES=10.0.0.0/8 \
     GATEWAY_RATE_LIMIT=20r/s \
     GATEWAY_RATE_BURST=40
 
