@@ -72,7 +72,9 @@ server {
     }
 
     # Backend (Laravel): JSON API for the SPA, Sanctum's CSRF cookie and health probes.
-    location ^~ /api/ {
+    # Plain prefix (no ^~): nginx must still check the device API regex above, which would
+    # otherwise be skipped and send device traffic to core instead of ingestion.
+    location /api/ {
         proxy_read_timeout 60s;
         proxy_pass $core;
     }
